@@ -1,0 +1,229 @@
+.button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 650;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+.button:active {
+  transform: translateY(1px);
+}
+.button:focus-visible,
+.control:focus-visible,
+.iconButton:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+.secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.danger {
+  background: var(--danger);
+  color: white;
+}
+.small {
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.control {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+.control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.hint {
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+}
+.errorText {
+  color: var(--danger);
+  font-size: 0.78rem;
+}
+.dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  max-width: min(34rem, calc(100vw - 2rem));
+  padding: 0;
+  width: 100%;
+}
+.dialog::backdrop {
+  background: rgb(3 7 18 / 0.64);
+  backdrop-filter: blur(2px);
+}
+.dialogHeader {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+}
+.dialogBody {
+  padding: 1.25rem;
+}
+.drawer {
+  height: 100vh;
+  margin: 0 0 0 auto;
+  max-height: 100vh;
+  max-width: min(28rem, 92vw);
+  border-radius: 0;
+}
+.iconButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+}
+.tableWrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+.table {
+  border-collapse: collapse;
+  min-width: 42rem;
+  width: 100%;
+}
+.table th {
+  background: var(--surface-subtle);
+  color: var(--text-subtle);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.table th,
+.table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pagination {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.spinner {
+  animation: spin 750ms linear infinite;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  border-top-color: var(--accent);
+  display: inline-block;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+.skeleton {
+  animation: pulse 1.5s ease-in-out infinite;
+  background: var(--surface-strong);
+  border-radius: var(--radius-sm);
+  min-height: 1rem;
+}
+.state {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+  min-height: 14rem;
+  padding: 2rem;
+  text-align: center;
+}
+.state h3 {
+  color: var(--text);
+  margin: 0;
+}
+.toastRegion {
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  position: fixed;
+  right: 1rem;
+  width: min(22rem, calc(100vw - 2rem));
+  z-index: 100;
+}
+.toast {
+  background: var(--text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  color: var(--surface);
+  padding: 0.85rem 1rem;
+}
+.toastError {
+  background: var(--danger);
+  color: white;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .skeleton {
+    animation: none;
+  }
+  .button {
+    transition: none;
+  }
+}

@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2fr 1fr;
+}
+.identity {
+  display: grid;
+  gap: 0.6rem;
+}
+.identity h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0;
+}
+.detail {
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+}
+.detail span {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
