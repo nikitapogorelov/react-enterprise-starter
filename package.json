@@ -36,7 +36,7 @@
     "*.{css,json,md,yml,yaml}": "prettier --write"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.101.0",
+    "@tanstack/react-query": "5.101.2",
     "axios": "1.18.0",
     "clsx": "2.1.1",
     "lucide-react": "1.21.0",
